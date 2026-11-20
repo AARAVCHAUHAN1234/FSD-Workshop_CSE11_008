@@ -14,3 +14,5 @@ myEmitter.on("Game",(me)=>{
     console.log(`i am playing A GAME ${me}`);
 });
 myEmitter.emit("Game","FORTNITE");
+ 
+

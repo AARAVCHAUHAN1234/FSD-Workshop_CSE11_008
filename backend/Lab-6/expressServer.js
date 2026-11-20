@@ -1,6 +1,10 @@
 // npm install express dotenv
 import express from "express";
+import dotenv from 'dotenv'
+import connectDB from './db.js'
 import cors from "cors";
+dotenv.config();
+connectDB();
 const userData=[{
     id:1,
     name:"Aarav",
@@ -8,7 +12,7 @@ const userData=[{
 }];
 
 const port=3000;
-const app=express();   // create app is used to act as a instance for express.
+const app=express();   
 
 
 
