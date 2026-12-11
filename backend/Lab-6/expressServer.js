@@ -2,6 +2,7 @@
 import express from "express";
 import dotenv from 'dotenv'
 import connectDB from './db.js'
+import Student from "./models/student.js"
 import cors from "cors";
 dotenv.config();
 connectDB();
@@ -79,6 +80,37 @@ app.delete("/delete/:id",(req,res)=>{
 }
     delete userData[id-1] ;
     return res.status(200).json({message:"Data Delelted is",user});
+});
+app.post("/test-db",async(req,res)=>{
+    try{
+        const student=await Student.create({
+            name:"Aarav",
+            email:"AArav@gmail.com",
+            course:"MERN STACK",
+        });
+        res.status(201).json({
+            message:"Data inserted Successfully",
+            data:student,
+        });
+    }
+    catch(err){
+        res.status(500).json({
+            message:err.message,
+        });
+    }
+});
+app.get("/test-db",async(req,res)=>{
+    try{
+        const students=await  Student.find();
+        res.status(200).json(students);
+    }
+    catch(err){
+        res.status(500).json({
+            message:err.message,
+        })
+    }
+    
+
 });
 app.get("/userbyid/:id",(req,res)=>{
     try{
