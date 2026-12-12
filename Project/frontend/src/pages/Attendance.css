@@ -1,0 +1,185 @@
+.attendance-page {
+  color: var(--text);
+}
+
+.attendance-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  padding-block-end: 1.25rem;
+  margin-block-end: 1.75rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.attendance-heading h2 {
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  margin-block-end: 0.35rem;
+}
+
+.attendance-heading p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.attendance-heading button {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  padding-block: 0.55rem;
+  padding-inline: 1.05rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.attendance-heading button:hover {
+  background: var(--surface);
+  border-color: var(--text);
+}
+
+.attendance-actions,
+.attendance-history {
+  background: var(--surface);
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-block-end: 1.5rem;
+}
+
+.attendance-actions h3,
+.attendance-history h3 {
+  font-size: 1.15rem;
+  margin-block-end: 1.1rem;
+  padding-block-end: 0.75rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.attendance-actions select {
+  inline-size: 100%;
+  max-inline-size: 360px;
+  padding-block: 0.65rem;
+  padding-inline: 0.85rem;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  font-size: 0.925rem;
+}
+
+.attendance-actions select:focus {
+  background: var(--surface);
+  border-color: var(--sage);
+  outline: none;
+}
+
+.attendance-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 1.1rem;
+}
+
+.attendance-buttons button {
+  padding-block: 0.6rem;
+  padding-inline: 1.2rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.attendance-buttons button:first-child {
+  background: var(--sage);
+  color: var(--surface);
+  border: 1px solid var(--sage);
+}
+
+.attendance-buttons button:first-child:hover {
+  background: var(--sage-hover);
+  border-color: var(--sage-hover);
+}
+
+.attendance-buttons button:last-child {
+  background: var(--terracotta);
+  color: var(--surface);
+  border: 1px solid var(--terracotta);
+}
+
+.attendance-buttons button:last-child:hover {
+  background: #a06449;
+  border-color: #a06449;
+}
+
+.attendance-table-container {
+  overflow-x: auto;
+  max-inline-size: 100%;
+}
+
+.attendance-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-inline-size: 600px;
+}
+
+.attendance-table th,
+.attendance-table td {
+  padding-block: 0.9rem;
+  padding-inline: 1rem;
+  text-align: left;
+  border-block-end: 1px solid var(--border);
+  font-size: 0.925rem;
+}
+
+.attendance-table th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.725rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  border-block-end: 1px solid var(--border-strong);
+}
+
+.attendance-table tbody tr:last-child td {
+  border-block-end: none;
+}
+
+.attendance-table tbody tr:hover td {
+  background: rgba(239, 236, 227, 0.45);
+}
+
+.attendance-error {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid rgba(158, 63, 50, 0.25);
+  padding-block: 0.7rem;
+  padding-inline: 1rem;
+  border-radius: var(--radius);
+  margin-block-end: 1.25rem;
+  font-size: 0.875rem;
+}
+
+.attendance-success {
+  background: var(--sage-light);
+  color: var(--sage-hover);
+  border: 1px solid rgba(92, 107, 79, 0.25);
+  padding-block: 0.7rem;
+  padding-inline: 1rem;
+  border-radius: var(--radius);
+  margin-block-end: 1.25rem;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 600px) {
+  .attendance-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}

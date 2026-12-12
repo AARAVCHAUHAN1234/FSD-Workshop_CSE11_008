@@ -1,0 +1,248 @@
+.leaves-page {
+  color: var(--text);
+}
+
+.leaves-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  padding-block-end: 1.25rem;
+  margin-block-end: 1.75rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.leaves-heading h2 {
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  margin-block-end: 0.35rem;
+}
+
+.leaves-heading p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.leaves-heading button {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  padding-block: 0.55rem;
+  padding-inline: 1.05rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.leaves-heading button:hover {
+  background: var(--surface);
+  border-color: var(--text);
+}
+
+.leave-form > button {
+  background: var(--text);
+  color: var(--surface);
+  border: 1px solid var(--text);
+  padding-block: 0.65rem;
+  padding-inline: 1.25rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.leave-form > button:hover {
+  background: var(--sage);
+  border-color: var(--sage);
+}
+
+.leave-form,
+.leave-history {
+  background: var(--surface);
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-block-end: 1.5rem;
+}
+
+.leave-form h3,
+.leave-history h3 {
+  font-size: 1.15rem;
+  margin-block-end: 1.15rem;
+  padding-block-end: 0.75rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.leave-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block-end: 1.25rem;
+}
+
+.leave-form-grid input,
+.leave-form-grid select {
+  inline-size: 100%;
+  padding-block: 0.65rem;
+  padding-inline: 0.85rem;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  font-size: 0.925rem;
+}
+
+.leave-form-grid label input {
+  margin-block-start: 0.4rem;
+}
+
+.leave-form-grid input:focus,
+.leave-form-grid select:focus {
+  background: var(--surface);
+  border-color: var(--sage);
+  outline: none;
+}
+
+.leave-form-grid label {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.leave-table-container {
+  overflow-x: auto;
+  max-inline-size: 100%;
+}
+
+.leave-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-inline-size: 750px;
+}
+
+.leave-table th,
+.leave-table td {
+  padding-block: 0.9rem;
+  padding-inline: 1rem;
+  text-align: left;
+  border-block-end: 1px solid var(--border);
+  font-size: 0.925rem;
+}
+
+.leave-table th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.725rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  border-block-end: 1px solid var(--border-strong);
+}
+
+.leave-table tbody tr:last-child td {
+  border-block-end: none;
+}
+
+.leave-table tbody tr:hover td {
+  background: rgba(239, 236, 227, 0.45);
+}
+
+.leave-actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.approve-btn,
+.reject-btn {
+  padding-block: 0.35rem;
+  padding-inline: 0.7rem;
+  border-radius: var(--radius);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.approve-btn {
+  background: var(--sage-light);
+  color: var(--sage-hover);
+  border: 1px solid rgba(92, 107, 79, 0.25);
+}
+
+.approve-btn:hover {
+  background: #d8e2ce;
+}
+
+.reject-btn {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid rgba(158, 63, 50, 0.25);
+}
+
+.reject-btn:hover {
+  background: #f1dcd7;
+}
+
+.leave-status {
+  display: inline-block;
+  padding-block: 0.25rem;
+  padding-inline: 0.65rem;
+  border-radius: var(--radius);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.leave-status.pending {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.leave-status.approved {
+  background: var(--sage-light);
+  color: var(--sage-hover);
+}
+
+.leave-status.rejected {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.leave-error {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid rgba(158, 63, 50, 0.25);
+  padding-block: 0.7rem;
+  padding-inline: 1rem;
+  border-radius: var(--radius);
+  margin-block-end: 1.25rem;
+  font-size: 0.875rem;
+}
+
+.leave-success {
+  background: var(--sage-light);
+  color: var(--sage-hover);
+  border: 1px solid rgba(92, 107, 79, 0.25);
+  padding-block: 0.7rem;
+  padding-inline: 1rem;
+  border-radius: var(--radius);
+  margin-block-end: 1.25rem;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 600px) {
+  .leaves-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .leave-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

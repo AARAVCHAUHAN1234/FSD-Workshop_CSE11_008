@@ -1,0 +1,178 @@
+.payroll-page {
+  color: var(--text);
+}
+
+.payroll-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  padding-block-end: 1.25rem;
+  margin-block-end: 1.75rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.payroll-heading h2 {
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  margin-block-end: 0.35rem;
+}
+
+.payroll-heading p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.payroll-heading button {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  padding-block: 0.55rem;
+  padding-inline: 1.05rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.payroll-heading button:hover {
+  background: var(--surface);
+  border-color: var(--text);
+}
+
+.payroll-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-block-end: 1.75rem;
+}
+
+.payroll-card {
+  background: var(--surface);
+  padding: 1.4rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.payroll-card h3 {
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.725rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+.payroll-card p {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--text);
+  font-size: clamp(1.75rem, 2.5vw, 2.2rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.payroll-table-section {
+  background: var(--surface);
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.payroll-table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-block-end: 1.15rem;
+  padding-block-end: 0.85rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.payroll-table-heading h3 {
+  font-size: 1.15rem;
+}
+
+.payroll-table-heading input {
+  padding-block: 0.6rem;
+  padding-inline: 0.85rem;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  max-inline-size: 290px;
+  inline-size: 100%;
+  font-size: 0.9rem;
+}
+
+.payroll-table-heading input:focus {
+  background: var(--surface);
+  border-color: var(--sage);
+  outline: none;
+}
+
+.payroll-table-container {
+  overflow-x: auto;
+  max-inline-size: 100%;
+}
+
+.payroll-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-inline-size: 600px;
+}
+
+.payroll-table th,
+.payroll-table td {
+  padding-block: 0.9rem;
+  padding-inline: 1rem;
+  text-align: left;
+  border-block-end: 1px solid var(--border);
+  font-size: 0.925rem;
+}
+
+.payroll-table th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.725rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  border-block-end: 1px solid var(--border-strong);
+}
+
+.payroll-table tbody tr:last-child td {
+  border-block-end: none;
+}
+
+.payroll-table tbody tr:hover td {
+  background: rgba(239, 236, 227, 0.45);
+}
+
+.payroll-error {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid rgba(158, 63, 50, 0.25);
+  padding-block: 0.7rem;
+  padding-inline: 1rem;
+  border-radius: var(--radius);
+  margin-block-end: 1.25rem;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 600px) {
+  .payroll-heading,
+  .payroll-table-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .payroll-summary {
+    grid-template-columns: 1fr;
+  }
+}

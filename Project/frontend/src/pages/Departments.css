@@ -1,0 +1,104 @@
+.departments-page {
+  color: var(--text);
+}
+
+.departments-page h2 {
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  margin-block-end: 0.35rem;
+}
+
+.departments-page > p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  padding-block-end: 1.25rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.department-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block: 1.5rem 1.75rem;
+}
+
+.department-form input {
+  padding-block: 0.65rem;
+  padding-inline: 0.85rem;
+  inline-size: min(100%, 300px);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  font-size: 0.925rem;
+}
+
+.department-form input:focus {
+  border-color: var(--sage);
+  outline: none;
+}
+
+.department-form button {
+  background: var(--text);
+  color: var(--surface);
+  border: 1px solid var(--text);
+  padding-block: 0.65rem;
+  padding-inline: 1.15rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.department-form button:hover {
+  background: var(--sage);
+  border-color: var(--sage);
+}
+
+.department-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 1.1rem;
+}
+
+.department-card {
+  background: var(--surface);
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.department-card h3 {
+  font-size: 1.15rem;
+  padding-block-end: 0.65rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.department-card p {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.15rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.department-card span {
+  color: var(--muted);
+  font-size: 0.725rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+.department-error {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid rgba(158, 63, 50, 0.25);
+  padding-block: 0.7rem;
+  padding-inline: 1rem;
+  border-radius: var(--radius);
+  margin-block: 1rem;
+  font-size: 0.875rem;
+}

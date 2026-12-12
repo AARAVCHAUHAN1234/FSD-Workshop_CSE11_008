@@ -1,0 +1,201 @@
+.employees-page {
+  color: var(--text);
+}
+
+.employees-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  padding-block-end: 1.25rem;
+  margin-block-end: 1.75rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.employees-heading h2 {
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  margin-block-end: 0.35rem;
+}
+
+.employees-heading p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.employees-heading button,
+.employee-form-actions button[type="submit"] {
+  background: var(--text);
+  color: var(--surface);
+  border: 1px solid var(--text);
+  padding-block: 0.6rem;
+  padding-inline: 1.15rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.employees-heading button:hover,
+.employee-form-actions button[type="submit"]:hover {
+  background: var(--sage);
+  border-color: var(--sage);
+}
+
+.employee-form {
+  background: var(--surface);
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-block-end: 1.75rem;
+}
+
+.employee-form h3 {
+  font-size: 1.2rem;
+  margin-block-end: 1.15rem;
+  padding-block-end: 0.75rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.employee-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.employee-form-grid input {
+  inline-size: 100%;
+  padding-block: 0.65rem;
+  padding-inline: 0.85rem;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  font-size: 0.925rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.employee-form-grid input:focus {
+  background: var(--surface);
+  border-color: var(--sage);
+  outline: none;
+}
+
+.employee-form-actions {
+  display: flex;
+  gap: 0.65rem;
+  margin-block-start: 1.25rem;
+}
+
+.employee-form-actions .cancel-btn {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  padding-block: 0.6rem;
+  padding-inline: 1.15rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.employee-form-actions .cancel-btn:hover {
+  background: var(--surface-subtle);
+  border-color: var(--text);
+}
+
+.employee-table-container {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.employee-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-inline-size: 750px;
+}
+
+.employee-table th,
+.employee-table td {
+  padding-block: 0.9rem;
+  padding-inline: 1rem;
+  text-align: left;
+  border-block-end: 1px solid var(--border);
+  font-size: 0.925rem;
+}
+
+.employee-table th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.725rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  border-block-end: 1px solid var(--border-strong);
+}
+
+.employee-table tbody tr:last-child td {
+  border-block-end: none;
+}
+
+.employee-table tbody tr:hover td {
+  background: rgba(239, 236, 227, 0.45);
+}
+
+.edit-btn,
+.delete-btn {
+  border-radius: var(--radius);
+  padding-block: 0.35rem;
+  padding-inline: 0.7rem;
+  margin-inline-end: 0.45rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.edit-btn {
+  background: var(--sage-light);
+  color: var(--sage-hover);
+  border: 1px solid rgba(92, 107, 79, 0.25);
+}
+
+.edit-btn:hover {
+  background: #d8e2ce;
+}
+
+.delete-btn {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid rgba(158, 63, 50, 0.25);
+}
+
+.delete-btn:hover {
+  background: #f1dcd7;
+}
+
+.employee-error {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid rgba(158, 63, 50, 0.25);
+  padding-block: 0.7rem;
+  padding-inline: 1rem;
+  border-radius: var(--radius);
+  margin-block-end: 1.25rem;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 600px) {
+  .employees-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .employee-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
