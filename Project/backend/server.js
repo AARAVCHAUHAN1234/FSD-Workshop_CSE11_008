@@ -13,7 +13,6 @@ const port = 1000;
 app.use(cors());
 app.use(express.json());
 
-// Register employee
 app.post("/api/auth/register", async (req, res) => {
     try {
         const {
@@ -58,7 +57,7 @@ app.post("/api/auth/register", async (req, res) => {
     }
 });
 
-// Get all employees
+
 app.get("/api/employees", async (req, res) => {
     try {
         const employees = await Employee.find();
@@ -72,7 +71,6 @@ app.get("/api/employees", async (req, res) => {
     }
 });
 
-// Login using employee MongoDB ID
 app.post("/api/auth/login", async (req, res) => {
     try {
         const { id } = req.body;
@@ -103,7 +101,7 @@ app.post("/api/auth/login", async (req, res) => {
     }
 });
 
-// Add employee
+
 app.post("/api/employees", async (req, res) => {
     try {
         const {
@@ -178,7 +176,7 @@ app.put("/api/employees/:id", async (req, res) => {
     }
 });
 
-// Delete employee
+
 app.delete("/api/employees/:id", async (req, res) => {
     try {
         const employee = await Employee.findByIdAndDelete(
@@ -203,7 +201,6 @@ app.delete("/api/employees/:id", async (req, res) => {
     }
 });
 
-// Get departments
 app.get("/api/departments", async (req, res) => {
     try {
         const departments = await Employee.distinct("department");
@@ -219,7 +216,7 @@ app.get("/api/departments", async (req, res) => {
     }
 });
 
-// Attendance check-in
+
 app.post("/api/attendance/checkin", async (req, res) => {
     try {
         const { employeeId } = req.body;
@@ -271,7 +268,6 @@ app.post("/api/attendance/checkin", async (req, res) => {
     }
 });
 
-// Attendance check-out
 app.post("/api/attendance/checkout", async (req, res) => {
     try {
         const { employeeId } = req.body;
@@ -334,7 +330,7 @@ app.get("/api/leaves", async (req, res) => {
         res.status(500).json({ message: error.message });
     }
 });
-// Apply for leave
+
 app.post("/api/leaves", async (req, res) => {
     try {
         const {
@@ -384,7 +380,6 @@ app.post("/api/leaves", async (req, res) => {
     }
 });
 
-// Update leave status
 app.put("/api/leaves/:id/status", async (req, res) => {
     try {
         const { status } = req.body;
@@ -422,7 +417,7 @@ app.put("/api/leaves/:id/status", async (req, res) => {
     }
 });
 
-// Get payroll
+
 app.get("/api/payroll", async (req, res) => {
     try {
         const payroll = await Employee.find().select(
@@ -441,7 +436,6 @@ app.get("/api/payroll", async (req, res) => {
     }
 });
 
-// Connect database before starting server
 connectDB()
     .then(() => {
         app.listen(port, () => {

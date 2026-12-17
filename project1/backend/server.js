@@ -7,11 +7,9 @@ const port = 5000;
 app.use(cors());
 app.use(express.json());
 
-// In-memory data
 const users = [];
 const students = [];
 
-// ==================== USER REGISTRATION ====================
 
 app.post("/register", (req, res) => {
   try {
@@ -83,13 +81,10 @@ app.post("/login", (req, res) => {
   }
 });
 
-// ==================== GET ALL STUDENTS ====================
 
 app.get("/students", (req, res) => {
   res.json(students);
 });
-
-// ==================== GET STUDENT BY ID ====================
 
 app.get("/students/:studentId", (req, res) => {
   const student = students.find(
@@ -105,7 +100,6 @@ app.get("/students/:studentId", (req, res) => {
   res.json(student);
 });
 
-// ==================== ADD STUDENT ====================
 
 app.post("/students", (req, res) => {
   try {
@@ -118,7 +112,6 @@ app.post("/students", (req, res) => {
       mobileNumber
     } = req.body;
 
-    // Required fields
     if (
       !studentId ||
       typeof name !== "string" ||
@@ -137,14 +130,12 @@ app.post("/students", (req, res) => {
 
     const cleanId = String(studentId).trim();
 
-    // Unique student ID
     if (students.some((student) => student.studentId === cleanId)) {
       return res.status(409).json({
         message: "Student with this ID already exists."
       });
     }
 
-    // Semester validation
     const sem = Number(semester);
 
     if (!Number.isInteger(sem) || sem < 1 || sem > 8) {
@@ -153,7 +144,6 @@ app.post("/students", (req, res) => {
       });
     }
 
-    // Mobile validation
     const mobile = String(mobileNumber).trim();
 
     if (!/^\d{10}$/.test(mobile)) {
@@ -186,7 +176,6 @@ app.post("/students", (req, res) => {
   }
 });
 
-// ==================== UPDATE STUDENT ====================
 
 app.put("/students/:studentId", (req, res) => {
   const id = req.params.studentId;
@@ -227,7 +216,6 @@ app.put("/students/:studentId", (req, res) => {
     });
   }
 
-  // Semester validation
   const sem = Number(semester);
 
   if (!Number.isInteger(sem) || sem < 1 || sem > 8) {
@@ -236,7 +224,6 @@ app.put("/students/:studentId", (req, res) => {
     });
   }
 
-  // Mobile validation
   const mobile = String(mobileNumber).trim();
 
   if (!/^\d{10}$/.test(mobile)) {
@@ -260,7 +247,6 @@ app.put("/students/:studentId", (req, res) => {
   });
 });
 
-// ==================== DELETE STUDENT ====================
 
 app.delete("/students/:studentId", (req, res) => {
   const studentId = req.params.studentId;
@@ -282,7 +268,6 @@ app.delete("/students/:studentId", (req, res) => {
   });
 });
 
-// ==================== START SERVER ====================
 
 app.listen(port, () => {
   console.log(`Server running on port ${port}`);
