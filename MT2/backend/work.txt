@@ -1,0 +1,13 @@
+room booking management
+roomNumber
+roomType
+pricePerNight
+capacity
+amenities  
+status
+createdAt
+ Post-/api/rooms
+ Get-/api/rooms
+Get-/api/rooms:id
+PUT- /api/rooms:id
+delete -/api/rooms:id
